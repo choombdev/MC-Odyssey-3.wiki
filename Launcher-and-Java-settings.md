@@ -6,7 +6,7 @@
 1. Click the settings cog in the bottom left corner of your Curseforge Launcher
 2. Navigate to Minecraft under the Game Specific group.
 3. Scroll down to Allocated Memory setting under the Java Settings group.
-4. Allocate more ram through the slider noting that the recommended amount of RAM for MC Odyssey 2 is 8GBs while the minimum is 5-6GBs.
+4. Allocate more ram through the slider noting that the recommended amount of RAM for Odyssey 3 is 10GBs while the minimum is 8GBs.
 5. Relaunch the modpack.
 
 ### Custom JVM Arguments
@@ -26,7 +26,7 @@
 1. Click the settings cog in the bottom left corner of your Curseforge Launcher
 2. Navigate to Minecraft under the Game Specific group.
 3. Scroll down to Java Version setting under the Java Settings group.
-4. Select the latest and highest number, (Preferably Java 1.8.0.301 or more, if it isn't available, please update your Java.)
+4. Select the latest and highest number, (Preferably Java 1.8.0.331 or more, if it isn't available, please update your Java.)
 
 
 ## MultiMC Guide
@@ -39,20 +39,21 @@ You have installed MultiMC!
 
 ### Adding the Modpack to MultiMC
 
-Hit "Add Instance" -> Click "CurseForge" -> Search for "MC Odyssey" -> Click the pack -> Click "Ok" and wait for the pack to finish downloading.
+Hit "Add Instance" -> Click "CurseForge" -> Search for "Odyssey 3" -> Click the pack -> Click "Ok" and wait for the pack to finish downloading.
 You have now installed the Modpack!
+
+EDIT: As of right now, this method does not work, you would probably have to use Curseforge to download the pack before moving over to MultiMC, follow the method above for such.
 
 ### Allocating More RAM
 
-Right-click your MC Odyssey Instance -> Click Edit Instance -> Click Settings -> Tick "Memory"
+Right-click your Odyssey Instance -> Click Edit Instance -> Click Settings -> Tick "Memory"
 Change the field "Maximum Memory Allocation" to your desired RAM amount in megabytes (1024 x gigabytes)
 Example: 8096MB
 
-You will NOT need more than 8096MB to play MC Odyssey Lite. You will however want at least 10GB to play optimally, in the future allocating more is appreciated.
 
 ### Custom JVM Arguments
 
-Right-click your MC Odyssey Instance - Click Edit Instance -> Click Settings -> Tick "Java arguments"
+Right-click your Odyssey Instance - Click Edit Instance -> Click Settings -> Tick "Java arguments"
 Add this to the text box below "Java arguments":
 
 -XX:+UseG1GC -Dsun.rmi.dgc.server.gcInterval=2147483646 -XX:+UnlockExperimentalVMOptions -XX:G1NewSizePercent=20 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=50 -XX:G1HeapRegionSize=32M
@@ -62,8 +63,8 @@ These JVM arguments improve performance and Java's garbage collection. They are 
 ### Fixing Modpack Installation
 
 Sadly, MultiMC offers no built-in way of repairing your instances. You will have to completely reinstall the pack.
-Right-click your MC Odyssey Instance -> Click "Delete" -> Click "Yes"
-Re-install your instance through the "Add Instance" button.
+Right-click your Odyssey Instance -> Click "Delete" -> Click "Yes"
+Re-install your instance through the same as above.
 
 You will have to repeat the "Allocating more RAM" and "Custom JVM Arguments" steps.
 
@@ -72,7 +73,7 @@ You will have to repeat the "Allocating more RAM" and "Custom JVM Arguments" ste
 1. Sadly, MultiMC offers no built-in way of updating your instances. You will have to completely reinstall the pack.
 2. Right click on the installation and hit Minecraft Folder.
 3. Backup both your Journeymaps folder and options.txt files.
-4. Right-click your MC Odyssey Instance -> Click "Delete" -> Click "Yes"
+4. Right-click your Odyssey Instance -> Click "Delete" -> Click "Yes"
 5. Re-install your instance through the "Add Instance" button.
 6. Add both JourneyMaps folder and options.txt file to the new instance. (Also by right-clicking then clicking 'Minecraft Folder')
 
