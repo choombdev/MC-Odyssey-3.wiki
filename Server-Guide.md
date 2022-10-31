@@ -5,6 +5,10 @@
 The easiest method to create a server is through the Bisecthosting support, as they offer full modpack installation. 
 If you don't already own a server with them, use code Odyssey for 25% off. 
 
+## Serverstarter Method
+
+Open the config file, scroll down to where 'ForcedJavaPath' and using the instructions above it add your Java 17 path then simply run the server-starter bat file.
+
 ## Manual Method
 
 ### Installation Process
