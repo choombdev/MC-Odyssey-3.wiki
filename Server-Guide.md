@@ -7,6 +7,7 @@ If you don't already own a server with them, use code Odyssey for 25% off.
 
 ## Serverstarter Method
 
+### METHOD 1
 Open the config file, scroll down to where 'ForcedJavaPath' and using the instructions above it add your Java 17 path then simply run the server-starter bat file.
 
 Once installed, you can move the files over to your host of choice or, if selfhosting, run the same file again. 
@@ -16,7 +17,16 @@ If you're unable to get a console/server gui to appear, head to the `setup` fold
 -Xms4G -Xmx6G
 -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -Dfml.readTimeout=180 -Dfml.queryResult=confirm --add-opens=java.base/sun.security.util=ALL-UNNAMED --add-opens=java.base/java.util.jar=ALL-UNNAMED -XX:+IgnoreUnrecognizedVMOptions 
 ```
-
+### METHOD 2
+I personally usually use Method 2 when I'm setting up a server for the first time, it's simple. 
+1. Head to your Odyssey installation on the CurseForge launcher and check what Forge Version it's currently running before heading to the official forge server and downloading an installer for the same version 
+https://files.minecraftforge.net/net/minecraftforge/forge/index_1.18.2.html
+2. Create a folder anywhere [We'll call it Forge1.18.2], perhaps your desktop, and run the jar you just downloaded. 
+3. Click Install Server then select the folder you just created, hit okay and wait.
+4. Head to the Serverstarter and run the starter bat. 
+5. Let it finish installing then move the contents in the setup file (Specifically the config, defaultconfigs, kubejs, mods files) to the Forge1.18.2 Folder from Step 2. 
+6. Use the run.bat or run.sh to run your servers [When it comes to Bisecthosting and other hosts, their guides will provide a way on how to install Forge 1.17+]
+7. For custom args, you'll need to modify your `user.jvm.args`
 ## Manual Method
 
 ### Installation Process
@@ -29,23 +39,14 @@ https://files.minecraftforge.net/net/minecraftforge/forge/index_1.18.2.html
 
 4. After it's done, hit your start button and type in run.
 5. Write in 'notepad' in the run window and hit enter. 
-6. Paste the following into your notepad:
-`java -Xmx6144M -Xms6144M -jar server.jar nogui`
-`PAUSE`
-Make sure to rename the server.jar to forge-version.jar (Example: forge-1.16.5-36.2.35.jar)
-7. Click on file, save as and save it as launch.bat in the Server Folder we created. 
-8. Launch the bat file. 
-
-9. Once it's done,  Open the CurseForge launcher and head to the Odyssey installation, hit the three dots and click "Open Folder"
-
-10. Copy the following files from the Client-side installation (The one you just opened!) to the Server folder (The one we created earlier!): 
+6. Edit the run.bat file and replace the 'java' word with your java directory (i.e `"C:\Program Files\Java\jdk-17.0.4.1\bin\java.exe"`)
+7. Launch the bat file. 
+8. Once it's done,  Open the CurseForge launcher and head to the Odyssey installation, hit the three dots and click "Open Folder"
+9. Copy the following files from the Client-side installation (The one you just opened!) to the Server folder (The one we created earlier!): 
 [config, defaultconfigs, kubejs, mods] 
-
-11. Delete the client-side mods (Listed below) from the server folder. 
-
-12. Open the eula.txt and accept the minecraft EULA. 
-
-13. Launch the server once more (But remember to set the server's properties, more on this below, don't skip it!) 
+10. Delete the client-side mods (Listed below) from the server folder. 
+11. Open the eula.txt and accept the minecraft EULA. 
+12. Launch the server once more (But remember to set the server's properties, more on this below, don't skip it!) 
 
 ### Client-side Mods
 `Ding, Extreme Sound Muffler, Better Biome Blend, Better Advancements, ClientTweaks, Configured, CTM, Controlling, CraftPresence, FPSReducer,  Extra Overlays, DrippyLoadingScreen,  Rubidium, Overloaded Armor Bar, OAuth, Rubidium Extras, Magnesium Extras, Textrues Rubidium, My Server Is Compatible, Entity Collision, Toast Control, TipTheScales, , Entity Culling, FancyMenu, Better Fps - Render Distance, DrawerFPS, MemorySettings, DynamicLights, Mod Name Tool Tip`
