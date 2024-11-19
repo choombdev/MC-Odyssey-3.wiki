@@ -7,28 +7,19 @@ If you don't already own a server with them, use code Odyssey for 25% off.
 
 ## Serverstarter Method
 
-### METHOD 1
-{This is for Selfhosting}
-Open the config file, scroll down to where 'ForcedJavaPath' and using the instructions above it add your Java 17 path then simply run the server-starter bat file.
+For legal reasons, I cannot distribute a ready server .zip file, so unfortunately, you will have to download the mods manually. Thankfully, the serverstarter file created by BloodyMods (https://github.com/BloodyMods/ServerStarter) helps a lot.
 
-Once installed, you can move the files over to your host of choice or, if selfhosting, run the same file again. 
+The following are the steps to download the mods and set up your server. 
 
-If you're unable to get a console/server gui to appear, head to the `setup` folder and open the `user_jvm_args` file, add the following args inside before launching the `run.bat`, changing the Minimum/Maximum ram as you see fit.
-```
--Xms4G -Xmx6G
--XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -Dfml.readTimeout=180 -Dfml.queryResult=confirm --add-opens=java.base/sun.security.util=ALL-UNNAMED --add-opens=java.base/java.util.jar=ALL-UNNAMED -XX:+IgnoreUnrecognizedVMOptions 
-```
-### METHOD 2
-{This is for VPS/Server hosting}
-I personally usually use Method 2 when I'm setting up a server for the first time, it's simple. 
-1. Head to your Odyssey installation on the CurseForge launcher and check what Forge Version it's currently running before heading to the official forge server and downloading an installer for the same version 
-https://files.minecraftforge.net/net/minecraftforge/forge/index_1.18.2.html
-2. Create a folder anywhere [We'll call it Forge1.18.2], perhaps your desktop, and run the jar you just downloaded. 
-3. Click Install Server then select the folder you just created, hit okay and wait.
-4. Head to the Serverstarter and run the starter bat. 
-5. Let it finish installing then move the contents in the setup file (Specifically the config, defaultconfigs, kubejs, mods files) to the Forge1.18.2 Folder from Step 2. 
-6. Use the run.bat or run.sh to run your servers [When it comes to Bisecthosting and other hosts, their guides will provide a way on how to install Forge 1.17+]
-7. For custom args, you'll need to modify your `user.jvm.args`
+1. Head to the Pack's Curseforge page and download the serverpack (or get it from this repo!)
+2. Launch the start-server.bat (or .sh file if you're on linux) and let it finish downloading, it might restart to ask you to accept the EULA or/and fail, that's fine, you only need it to download the mods. 
+3. Head into the setup folder, and open the eula.txt. Change the FALSE to TRUE.
+4. After the server finishes loading, stop it (CTRL+C) and move the server properties file from the extracted serverpack folder and into the setup folder (The setup folder is now your main server folder, you can get rid of everything else outside of it)
+Now, you can either start running the server from here, if you're self-hosting, or you can continue to your host and check their wiki for a guide on how to load 1.17+ packs on it.
+Example: https://www.bisecthosting.com/clients/index.php?rp=/knowledgebase/1370/How-to-manually-install-Forge-1.17plus-on-a-Minecraft-serverLegacy.html
+(ofcourse, you don't need this for odyssey, since it's already hosted on Bisecthosting)
+
+
 ## Manual Method
 
 ### Installation Process
@@ -69,7 +60,7 @@ Updating the server is simple, but before you do it, head over to the latest upd
 
 1. Repeat the forge installation steps (1-3) in the Server Creation guide. 
 2. Update the run.bat with the new forge.jar name. 
-3. In your server folder, delete the following folders [config, defaultconfigs, kubejs, mods worldshape] and replace them with the ones in your client.
+3. In your server folder, delete the following folders [config, defaultconfigs, kubejs, mods] and replace them with the ones in your client.
 
 
 # Maintaining your own server
